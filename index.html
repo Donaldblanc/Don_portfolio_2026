@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Donald Blanc - Staff Software Engineer. Infrastructure architect & team leader shipping impact at scale.">
+    <meta name="theme-color" content="#1a1a1a">
+    <title>Donald Blanc • Staff Software Engineer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark: #1a1a1a;
+            --dark-secondary: #2d2d2d;
+            --dark-tertiary: #3f3f3f;
+            --accent-gold: #d4a574;
+            --accent-dark: #8b7355;
+            --text-light: #f5f1ed;
+            --text-secondary: #c9c1b8;
+            --text-muted: #9a9385;
+            --cream: #fefbf7;
+            --border: #3f3f3f;
+            --success: #2d5a3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ========== UTILITY ========== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(26, 26, 26, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+        }
+
+        .nav-cta {
+            background-color: var(--accent-gold);
+            color: var(--dark);
+            padding: 0.6rem 1.4rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--text-light);
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 1.5px;
+            background-color: var(--text-light);
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4rem 2rem;
+            gap: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: inline-block;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--dark);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-gold);
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border-color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: translateX(4px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .code-snippet {
+            background-color: var(--dark-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-snippet::before {
+            content: '< /code >';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        #about {
+            background-color: var(--dark-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .highlight-icon {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .highlight-text h4 {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight-text p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* ========== SKILLS SECTION ========== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .skill-group {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 2rem;
+        }
+
+        .skill-group h3 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        .skill-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .skill-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        /* ========== EXPERIENCE SECTION ========== */
+        #experience {
+            background-color: var(--dark);
+        }
+
+        .experience-list {
+            margin-top: 3rem;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .experience-item {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-date {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .exp-content h3 {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .exp-company {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exp-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .exp-bullets li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .exp-bullets li::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+
+        /* ========== ACHIEVEMENTS SECTION ========== */
+        #achievements {
+            background-color: var(--dark-secondary);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievement-card {
+            background-color: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--accent-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .achievement-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-6px);
+        }
+
+        .achievement-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .achievement-tag {
+            display: inline-block;
+            color: var(--accent-gold);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .achievement-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .achievement-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background-color: var(--dark-secondary);
+            color: var(--accent-gold);
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border);
+        }
+
+        /* ========== EDUCATION SECTION ========== */
+        #education {
+            background-color: var(--dark);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .education-card {
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .edu-degree {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-school {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .edu-detail {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== CONTACT SECTION ========== */
+        #contact {
+            background-color: var(--dark-secondary);
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-method {
+            padding: 1.5rem;
+            background-color: var(--dark);
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .contact-label {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .contact-value {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-method:hover .contact-value {
+            color: var(--accent-gold);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .social-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--text-light);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 3rem 2rem;
+                gap: 2rem;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: rgba(26, 26, 26, 0.98);
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-menu.active {
+                max-height: 400px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+
+            .nav-link.active::after {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .achievement-card {
+                padding: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .social-icon {
+                width: 2.25rem;
+                height: 2.25rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#" class="logo">DB</a>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#achievements" class="nav-link">Work</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Let's Talk</a>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-tag">Staff Software Engineer</div>
+                <h1>Infrastructure architect &amp; team leader shipping impact at scale</h1>
+                <p class="hero-subtitle">I design systems that power global enterprises, scale from monolith to microservices, and mentor the next generation of engineers.</p>
+                
+                <div class="hero-cta-group">
+                    <a href="#achievements" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label">Years Leading Infrastructure</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">$35M+</span>
+                        <span class="stat-label">Enterprise Impact Unlocked</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">40k+</span>
+                        <span class="stat-label">Endpoints Managed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-snippet">
+const impact = {<br>
+&nbsp;&nbsp;infrastructure: "scalable",<br>
+&nbsp;&nbsp;performance: "optimized",<br>
+&nbsp;&nbsp;security: "hardened",<br>
+&nbsp;&nbsp;teams: "empowered"<br>
+}<br>
+<br>
+→ ship()
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Who I Am</div>
+                    <h2 class="section-title">Staff Engineer with a passion for systems &amp; teams</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>For the past 6 years, I've been obsessed with solving hard infrastructure problems. At Unqork, I led our evolution from monolith to microservices—shipping systems that directly unlocked $35M+ in enterprise deals and protected the world's largest financial institutions.</p>
+                        <p>But I don't just ship code. I ship foundations. I establish standards. I mentor engineers. I build cultures where smart people do their best work.</p>
+                    </div>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">⚡</div>
+                            <div class="highlight-text">
+                                <h4>Performance Obsessed</h4>
+                                <p>65% incident recovery time reduction, 45% latency cuts at scale</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🔒</div>
+                            <div class="highlight-text">
+                                <h4>Security First</h4>
+                                <p>Zero-trust systems, SOC 2 compliance, protecting enterprise data</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">👥</div>
+                            <div class="highlight-text">
+                                <h4>Team Builder</h4>
+                                <p>Mentoring, code standards, reducing defects 30%</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🏗️</div>
+                            <div class="highlight-text">
+                                <h4>System Architect</h4>
+                                <p>Designed foundations supporting 15k+ endpoints</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Technical Foundation</div>
+                    <h2 class="section-title">Languages, Frameworks &amp; Tools</h2>
+                </div>
+
+                <div class="skills-container">
+                    <div class="skill-group">
+                        <h3>Backend & Infrastructure</h3>
+                        <div class="skill-items">
+                            <div class="skill-item"><span class="skill-dot"></span>Node.js</div>
+                            <div class="skill-item"><span class="skill-dot"></span>TypeScript</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Python</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Java</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Microservices</div>
+                            <div class="skill-item"><span class="skill-dot"></span>AWS</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Docker</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Terraform</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Frontend & Databases</h3>
+                        <div class="skill-items">
+                            <div class="skill-item"><span class="skill-dot"></span>React</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Next.js</div>
+                            <div class="skill-item"><span class="skill-dot"></span>GraphQL</div>
+                            <div class="skill-item"><span class="skill-dot"></span>PostgreSQL</div>
+                            <div class="skill-item"><span class="skill-dot"></span>MongoDB</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Redis</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Express</div>
+                            <div class="skill-item"><span class="skill-dot"></span>OAuth/JWT</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Quality & Observability</h3>
+                        <div class="skill-items">
+                            <div class="skill-item"><span class="skill-dot"></span>Jest</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Cypress</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Datadog</div>
+                            <div class="skill-item"><span class="skill-dot"></span>API Design</div>
+                            <div class="skill-item"><span class="skill-dot"></span>CI/CD</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Security</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Performance</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Leadership</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Emerging Tech</h3>
+                        <div class="skill-items">
+                            <div class="skill-item"><span class="skill-dot"></span>LLMs</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Claude Code</div>
+                            <div class="skill-item"><span class="skill-dot"></span>System Design</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Architecture</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Mentoring</div>
+                            <div class="skill-item"><span class="skill-dot"></span>Automation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Career Path</div>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-description">Building infrastructure that scales with organizations, from startups to enterprises serving millions.</p>
+                </div>
+
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <div>
+                            <div class="exp-date">Nov 2020 — Now</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">5+ years</div>
+                        </div>
+                        <div>
+                            <h3>Staff Software Engineer</h3>
+                            <div class="exp-company">Unqork</div>
+                            <ul class="exp-bullets">
+                                <li>Reduced platform-wide incident recovery time 65% through architectural redesign of artifact-promotion service, protecting $5M+ ARR</li>
+                                <li>Shipped relationship-based authorization (ReBAC), unblocking $8M enterprise pipeline through fine-grained access policies</li>
+                                <li>Built zero-trust production access system for JPMorgan, Goldman Sachs, and enterprise clients, eliminating standing access risks</li>
+                                <li>Led monolith-to-microservices migration, codifying standards adopted by 6 subsequent teams</li>
+                                <li>Cut latency 45% for 33+ clients via Redis caching layer; reduced production defects 30% through code standards</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div>
+                            <div class="exp-date">Feb 2020 — Aug 2020</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">7 months</div>
+                        </div>
+                        <div>
+                            <h3>Senior Software Engineer</h3>
+                            <div class="exp-company">Blackboard Insurance</div>
+                            <ul class="exp-bullets">
+                                <li>Led end-to-end OCR integration into underwriting platform meeting SOC 2 Type 2 compliance</li>
+                                <li>Built secured REST and real-time services with Okta AES-256 auth for financial platform</li>
+                                <li>Established Bitbucket CI/CD + TDD pipeline (Jest, Supertest, Terraform IaC) for 8 engineers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div>
+                            <div class="exp-date">Mar 2019 — Jan 2020</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">11 months</div>
+                        </div>
+                        <div>
+                            <h3>Full-Stack Software Engineer</h3>
+                            <div class="exp-company">Codesmith</div>
+                            <ul class="exp-bullets">
+                                <li>Built full-stack event CMS + admin dashboard replacing manual YAML workflow</li>
+                                <li>Architected reusable React patterns; containerized dev environment with Docker</li>
+                                <li>Led code reviews and mentorship for team growth</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div>
+                            <div class="exp-date">June 2013 — Mar 2019</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">5+ years</div>
+                        </div>
+                        <div>
+                            <h3>Director of Systems &amp; Data</h3>
+                            <div class="exp-company">Achievement First</div>
+                            <ul class="exp-bullets">
+                                <li>Architected centralized data warehouse on AWS (EC2, S3, Aurora, Redshift) integrating 17+ systems across 36 schools</li>
+                                <li>Saved $2M/yr through data automation; reduced data-entry hours 35%</li>
+                                <li>Owned full infrastructure stack: hardware, firewall migration, Terraform IaC, CI/CD for 15k+ endpoints</li>
+                                <li>Led SSO integration across 20+ systems; built disaster-recovery foundation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Impact & Contributions</div>
+                    <h2 class="section-title">Key Projects</h2>
+                </div>
+
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Performance</div>
+                        <h3 class="achievement-title">Incident Recovery Redesign</h3>
+                        <p class="achievement-description">Re-architected artifact-promotion service from serial to batched, concurrent I/O—reducing incident recovery time 65% and protecting $5M+ ARR.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">AWS Lambda</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Authorization</div>
+                        <h3 class="achievement-title">ReBAC Authorization System</h3>
+                        <p class="achievement-description">Shipped relationship-based authorization model replacing legacy permissions, enabling fine-grained policies that directly closed $8M in enterprise pipeline.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">React</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Security</div>
+                        <h3 class="achievement-title">Just-In-Time Access System</h3>
+                        <p class="achievement-description">Built zero-trust production access system with Security & Ops, eliminating standing access to customer environments and unblocking 4 enterprise contracts.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">AWS</span>
+                            <span class="tech-tag">Zero-Trust</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Architecture</div>
+                        <h3 class="achievement-title">Microservices Migration</h3>
+                        <p class="achievement-description">Led first team shipping Auth service during monolith-to-microservices migration, codifying standards adopted by 6 subsequent teams across the org.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">Microservices</span>
+                            <span class="tech-tag">Docker</span>
+                            <span class="tech-tag">Terraform</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Data Engineering</div>
+                        <h3 class="achievement-title">Data Warehouse Architecture</h3>
+                        <p class="achievement-description">Architected centralized AWS data warehouse integrating 17+ systems across 36 schools in 3 states, saving $2M/yr in staff time through automation.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">AWS</span>
+                            <span class="tech-tag">ETL</span>
+                            <span class="tech-tag">Terraform</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-tag">Full-Stack</div>
+                        <h3 class="achievement-title">Event CMS Platform</h3>
+                        <p class="achievement-description">Built full-stack event CMS and admin dashboard, replacing brittle YAML workflow with scalable, maintainable content-management interface serving teams.</p>
+                        <div class="achievement-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Redux</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Credentials</div>
+                    <h2 class="section-title">Education &amp; Recognition</h2>
+                </div>
+
+                <div class="education-grid">
+                    <div class="education-card">
+                        <div class="edu-degree">B.S. Applied Information Technology</div>
+                        <div class="edu-school">Rochester Institute of Technology</div>
+                        <div class="edu-detail">Graduated with Honors</div>
+                    </div>
+
+                    <div class="education-card">
+                        <div class="edu-degree">Public Speaker</div>
+                        <div class="edu-school">Build With Code Conference</div>
+                        <div class="edu-detail">Presented on "Microservices Architecture" | New York, 2019</div>
+                    </div>
+
+                    <div class="education-card">
+                        <div class="edu-degree">Continuous Learner</div>
+                        <div class="edu-school">LLMs, System Design, AI</div>
+                        <div class="edu-detail">Exploring emerging technologies and their infrastructure implications</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Let's Connect</div>
+                    <h2 class="section-title">I'm always open to interesting conversations</h2>
+                    <p class="contact-intro">Whether it's about infrastructure, building great teams, or how to ship at scale—I'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-methods">
+                    <a href="mailto:DonaldBlanc1@gmail.com" class="contact-method">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">DonaldBlanc1@gmail.com</span>
+                    </a>
+                    <a href="tel:347-678-3907" class="contact-method">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">(347) 678-3907</span>
+                    </a>
+                    <a href="https://linkedin.com/in/Donald-B" target="_blank" rel="noopener noreferrer" class="contact-method">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">View Profile</span>
+                    </a>
+                </div>
+
+                <div class="contact-social">
+                    <a href="mailto:DonaldBlanc1@gmail.com" class="social-icon" title="Email">✉</a>
+                    <a href="https://github.com/Donaldblanc" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub">⚡</a>
+                    <a href="https://linkedin.com/in/Donald-B" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">in</a>
+                    <a href="tel:347-678-3907" class="social-icon" title="Phone">☎</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Donald Blanc. Crafted with intention. | <a href="https://github.com/Donaldblanc" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Active Navigation Link
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '-50% 0px -50% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
